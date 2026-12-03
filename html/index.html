@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#55200f">
+  <title>Mordizza | Hambúrguer, açaí e pastel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ========== TOPO ========== -->
+  <header class="topo" id="inicio">
+    <a class="logo" href="#inicio">Mordizza</a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="btn-carrinho-topo" class="icone-carrinho" aria-label="Abrir carrinho">
+      🛒 <span id="badge">0</span>
+    </button>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="chamada">Hambúrguer • Açaí • Pastel</p>
+      <h1>Hambúrguer<br>feito com <span class="script">amor</span></h1>
+      <p>Lanche quentinho, açaí gelado e bebida na temperatura certa. Monte seu pedido e mande direto para o nosso WhatsApp.</p>
+      <a class="principal" href="#cardapio">Pedir agora</a>
+    </div>
+    <!-- Para usar foto de verdade: troque o emoji por <img src="assets/hero.png" alt="Hambúrguer Mordizza"> -->
+    <div class="hero-img" aria-hidden="true">🍔</div>
+  </section>
+
+  <!-- ========== CARDÁPIO ========== -->
+  <main class="secao" id="cardapio">
+    <h2>Cardápio</h2>
+    <p class="sub">Escolha seus itens e adicione ao pedido.</p>
+    <div id="filtros" class="filtros"></div>
+    <div id="cardapio-lista" class="grade"></div>
+  </main>
+
+  <!-- ========== BANNER ========== -->
+  <section class="banner">
+    <div>
+      <h2>Bateu a fome?<br>A gente <span class="script">entrega!</span></h2>
+      <p>Faça seu pedido agora e receba em casa.</p>
+    </div>
+    <a class="principal" href="#cardapio">Pedir agora</a>
+  </section>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="rodape" id="contato">
+    <ul class="vantagens">
+      <li>🌿 Ingredientes frescos</li>
+      <li>🛵 Entrega rápida</li>
+      <li>💳 Pix, cartão ou dinheiro</li>
+      <li>💬 Pedido pelo WhatsApp</li>
+    </ul>
+    <p>© 2026 Mordizza · <a id="link-whats" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </footer>
+
+  <!-- Barra fixa do carrinho -->
+  <button id="btn-carrinho" class="barra-carrinho" hidden>
+    <span id="barra-qtd"></span>
+    <span>Ver pedido</span>
+    <span id="barra-total"></span>
+  </button>
+
+  <!-- Janela do carrinho + dados do cliente -->
+  <dialog id="janela-carrinho">
+    <h2>Seu pedido</h2>
+    <ul id="lista-carrinho" class="lista-carrinho"></ul>
+    <p class="total">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+
+    <form id="form-pedido">
+      <label>Nome
+        <input name="nome" required autocomplete="name">
+      </label>
+      <label>Endereço de entrega
+        <input name="endereco" required autocomplete="street-address">
+      </label>
+      <label>Forma de pagamento
+        <select name="pagamento" required>
+          <option value="Pix">Pix</option>
+          <option value="Cartão na entrega">Cartão na entrega</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+      <label id="campo-troco" hidden>Troco para quanto? (opcional)
+        <input name="troco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 50">
+      </label>
+      <label>Observações (opcional)
+        <textarea name="obs" rows="2"></textarea>
+      </label>
+      <div class="acoes">
+        <button type="button" id="btn-fechar" class="secundario">Voltar ao cardápio</button>
+        <button type="submit" class="vermelho">Enviar pedido no WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../JavaScript/script.js"></script>
+</body>
+</html>

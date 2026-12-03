@@ -1,0 +1,189 @@
+/* Paleta (da imagem de referência da marca) */
+:root {
+  --laranja: #f89c22;
+  --vermelho: #c12a27;
+  --bege: #eadfce;
+  --marrom: #55200f;
+  --papel: #fffaf2;
+  --fonte-titulo: "Lilita One", system-ui, sans-serif;
+  --fonte-script: "Caveat", cursive;
+  --fonte-corpo: "DM Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bege);
+  color: var(--marrom);
+  font-family: var(--fonte-corpo);
+  line-height: 1.5;
+  overflow-x: clip; /* evita rolagem lateral no celular */
+}
+/* trava a rolagem da página enquanto o carrinho está aberto */
+body:has(dialog[open]) { overflow: hidden; }
+
+h1, h2, h3, .logo { font-family: var(--fonte-titulo); font-weight: 400; margin: 0; }
+.script { font-family: var(--fonte-script); font-weight: 700; color: var(--laranja); }
+a { color: inherit; }
+
+/* ---------- Botões ---------- */
+button, .principal {
+  font: inherit; cursor: pointer; border-radius: 999px;
+  min-height: 2.75rem; /* alvo de toque confortável (44px) */
+  touch-action: manipulation; /* sem zoom por toque duplo */
+}
+.principal {
+  display: inline-flex; align-items: center; justify-content: center; background: var(--laranja); color: var(--marrom);
+  border: 0; padding: 0.75rem 1.5rem; font-weight: 700; text-decoration: none;
+}
+.vermelho { background: var(--vermelho); color: #fff; border: 0; padding: 0.75rem 1.25rem; font-weight: 700; }
+.secundario { background: transparent; color: var(--marrom); border: 2px solid var(--marrom); padding: 0.75rem 1.25rem; font-weight: 500; }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--marrom); color: var(--bege); padding: 0.75rem 1.25rem;
+}
+.logo { font-size: 1.8rem; color: var(--laranja); text-decoration: none; }
+.topo nav { display: flex; gap: 1.25rem; }
+.topo nav a { text-decoration: none; font-weight: 500; }
+.topo nav a:hover { color: var(--laranja); }
+.icone-carrinho { min-width: 2.75rem; background: transparent; border: 0; color: var(--bege); font-size: 1.4rem; position: relative; }
+#badge {
+  position: absolute; top: -0.4rem; right: -0.5rem;
+  background: var(--laranja); color: var(--marrom);
+  font: 700 0.75rem var(--fonte-corpo); min-width: 1.2rem; height: 1.2rem;
+  border-radius: 999px; display: grid; place-items: center;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--marrom), #2e0f06);
+  color: #fff; padding: 2.5rem 1.25rem 3.5rem;
+  border-radius: 0 0 2.5rem 2.5rem;
+  display: grid; gap: 2rem; align-items: center;
+}
+.chamada { color: var(--laranja); font-weight: 700; margin: 0 0 0.75rem; }
+.hero h1 { font-size: clamp(2.6rem, 10vw, 4.5rem); line-height: 1.05; }
+.hero h1 .script { font-size: 1.25em; }
+.hero p { max-width: 36ch; opacity: 0.9; }
+.hero-img {
+  justify-self: center; width: min(70vw, 22rem); aspect-ratio: 1;
+  display: grid; place-items: center; font-size: clamp(7rem, 30vw, 11rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--laranja) 0%, var(--vermelho) 80%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.hero-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+@media (min-width: 800px) {
+  .hero { grid-template-columns: 1.1fr 1fr; padding: 4rem 3rem 5rem; }
+}
+
+/* ---------- Cardápio ---------- */
+.secao { max-width: 68rem; margin: 0 auto; padding: 3rem 1.25rem; scroll-margin-top: 4rem; }
+.secao h2 { font-size: 2.4rem; }
+.sub { margin: 0.25rem 0 1.25rem; opacity: 0.8; }
+
+.filtros { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filtro { background: transparent; border: 2px solid var(--marrom); color: var(--marrom); padding: 0.4rem 1rem; font-weight: 500; }
+.filtro.ativo { background: var(--marrom); color: var(--bege); }
+
+.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card { background: var(--papel); border-radius: 1.25rem; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.card-img {
+  position: relative; height: 9.5rem; border-radius: 0.9rem; overflow: hidden;
+  background: linear-gradient(135deg, var(--laranja), #fbc66d);
+  display: grid; place-items: center;
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.emoji { font-size: 4.5rem; }
+.selo { position: absolute; top: 0.5rem; left: 0.5rem; background: var(--vermelho); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.7rem; border-radius: 999px; }
+.card h3 { font-size: 1.25rem; margin-top: 0.4rem; }
+.card p { margin: 0; font-size: 0.9rem; opacity: 0.75; flex: 1; }
+.preco { font-size: 1.2rem; }
+.card .principal { width: 100%; margin-top: 0.4rem; }
+
+/* ---------- Banner ---------- */
+.banner {
+  background: var(--marrom); color: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 2.5rem 1.25rem; max-width: 68rem; margin: 0 auto 3rem; border-radius: 1.5rem; width: calc(100% - 2.5rem);
+}
+.banner h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; }
+.banner .script { font-size: 1.3em; }
+.banner p { margin: 0.5rem 0 0; opacity: 0.85; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: var(--papel); padding: 1.5rem 1.25rem 6rem; text-align: center; scroll-margin-top: 4rem; }
+.vantagens { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); font-weight: 500; }
+.rodape p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+
+/* ---------- Barra fixa do carrinho ---------- */
+.barra-carrinho {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 6;
+  max-width: 38rem; margin: 0 auto; display: flex; justify-content: space-between;
+  background: var(--vermelho); color: #fff; border: 0; padding: 1rem 1.5rem; font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.barra-carrinho[hidden] { display: none; }
+
+/* ---------- Janela do carrinho ---------- */
+dialog {
+  width: min(32rem, 92vw); border: 0; border-radius: 1.25rem; padding: 1.5rem;
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--papel); color: var(--marrom); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+.lista-carrinho { list-style: none; padding: 0; margin: 0; }
+.lista-carrinho li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.75rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--bege); }
+.qtd { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; }
+.subtotal { font-weight: 700; }
+.qtd button { width: 2.75rem; height: 2.75rem; min-height: 0; border: 2px solid var(--marrom); background: transparent; color: var(--marrom); font-weight: 700; padding: 0; }
+.total { text-align: right; font-size: 1.15rem; }
+form label { display: block; margin-top: 0.9rem; font-weight: 500; }
+form label[hidden] { display: none; }
+form input, form select, form textarea {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.65rem; font: inherit;
+  border: 2px solid var(--bege); border-radius: 0.6rem; background: #fff; color: var(--marrom);
+}
+.acoes { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.acoes button { flex: 1 1 10rem; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 560px) {
+  .topo nav { display: none; }
+  .hero { padding: 2rem 1.25rem 3rem; border-radius: 0 0 1.75rem 1.75rem; }
+  .hero .principal { width: 100%; }
+  .secao { padding: 2rem 1rem; }
+  .secao h2 { font-size: 2rem; }
+
+  /* cardápio em 2 colunas, cards mais compactos */
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .card { padding: 0.5rem; }
+  .card-img { height: 6.5rem; }
+  .emoji { font-size: 3.2rem; }
+  .card h3 { font-size: 1.05rem; }
+  .card p { font-size: 0.8rem; }
+  .preco { font-size: 1.05rem; }
+  .card .principal { padding: 0.5rem; }
+
+  .banner { padding: 2rem 1.25rem; }
+  .banner .principal { width: 100%; }
+
+  /* carrinho: nome e valor na 1ª linha, controle de quantidade embaixo */
+  dialog { padding: 1.25rem; }
+  .lista-carrinho li { grid-template-columns: 1fr auto; grid-template-areas: "nome subtotal" "qtd qtd"; row-gap: 0.4rem; }
+  .nome { grid-area: nome; }
+  .subtotal { grid-area: subtotal; }
+  .qtd { grid-area: qtd; }
+  .acoes { flex-direction: column-reverse; } /* "Enviar" fica por cima */
+  .acoes button { flex: none; width: 100%; } /* sem isso o flex-basis vira altura */
+}
+
+/* telas muito estreitas: 1 coluna */
+@media (max-width: 340px) { .grade { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
