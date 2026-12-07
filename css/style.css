@@ -108,6 +108,13 @@ button, .principal {
 .preco { font-size: 1.2rem; }
 .card .principal { width: 100%; margin-top: 0.4rem; }
 
+/* ---------- Status da loja (aberto / fechado) ---------- */
+.status-loja { padding: 0.6rem 1rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #fff; }
+.status-loja:empty { display: none; }
+.status-loja.aberta { background: #2f6f3a; }
+.status-loja.fechada { background: var(--vermelho); }
+dialog .status-loja { border-radius: 0.6rem; margin: 0 0 1rem; }
+
 /* ---------- Banner ---------- */
 .banner {
   background: var(--marrom); color: #fff;
@@ -122,6 +129,41 @@ button, .principal {
 .rodape { background: var(--papel); padding: 1.5rem 1.25rem 6rem; text-align: center; scroll-margin-top: 4rem; }
 .vantagens { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); font-weight: 500; }
 .rodape p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+
+/* NOVO: contato no rodapé */
+.contato-info {
+  display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  max-width: 52rem; margin: 1.25rem auto; padding: 1.25rem 0;
+  border-top: 1px solid var(--bege); border-bottom: 1px solid var(--bege);
+}
+.contato-info h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.contato-info p { font-size: 0.95rem; opacity: 1; }
+.contato-info a { text-decoration: underline; }
+
+/* NOVO: item esgotado */
+.card.esgotado .card-img { filter: grayscale(1); opacity: 0.55; }
+.card.esgotado h3, .card.esgotado p { opacity: 0.6; }
+.selo.esgotado { background: #6b6b66; }
+.principal:disabled { background: #cfc4b4; color: #7a6a5a; cursor: not-allowed; }
+
+/* NOVO: aviso "Adicionado!" (aparece no topo por 1,5 s) */
+.aviso {
+  position: fixed; top: 4.5rem; left: 50%; z-index: 9;
+  transform: translate(-50%, -0.75rem); opacity: 0; pointer-events: none;
+  background: var(--marrom); color: #fff; font-weight: 700; font-size: 0.9rem;
+  padding: 0.6rem 1.1rem; border-radius: 999px; width: max-content; max-width: 90vw; text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); transition: opacity 0.2s, transform 0.2s;
+}
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* NOVO: botão flutuante do WhatsApp (sobe quando a barra do carrinho aparece) */
+.whats-flutuante {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 6;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #25d366;
+  display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.whats-flutuante svg { width: 1.9rem; height: 1.9rem; fill: #fff; }
+body:has(#btn-carrinho:not([hidden])) .whats-flutuante { bottom: 5.5rem; }
 
 /* ---------- Barra fixa do carrinho ---------- */
 .barra-carrinho {
@@ -143,13 +185,22 @@ dialog h2 { font-size: 1.8rem; margin-bottom: 1rem; }
 .qtd { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; }
 .subtotal { font-weight: 700; }
 .qtd button { width: 2.75rem; height: 2.75rem; min-height: 0; border: 2px solid var(--marrom); background: transparent; color: var(--marrom); font-weight: 700; padding: 0; }
-.total { text-align: right; font-size: 1.15rem; }
+.resumo { display: flex; justify-content: space-between; margin: 0.6rem 0 0; }
+.total { text-align: right; font-size: 1.15rem; margin-top: 0.6rem; }
 form label { display: block; margin-top: 0.9rem; font-weight: 500; }
-form label[hidden] { display: none; }
 form input, form select, form textarea {
   display: block; width: 100%; margin-top: 0.3rem; padding: 0.65rem; font: inherit;
   border: 2px solid var(--bege); border-radius: 0.6rem; background: #fff; color: var(--marrom);
 }
+/* caixa do Pix */
+.pix { margin-top: 0.9rem; padding: 0.9rem; border: 2px dashed var(--laranja); border-radius: 0.75rem; background: #fff; }
+.pix[hidden], form label[hidden] { display: none; }
+.pix p { margin: 0 0 0.5rem; }
+.pix-linha { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.pix-linha code { font-size: 1.1rem; font-weight: 700; word-break: break-all; }
+.pix .pix-dica { margin: 0.6rem 0 0; font-size: 0.85rem; opacity: 0.8; }
+.vermelho:disabled { opacity: 0.45; cursor: not-allowed; }
+
 .acoes { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .acoes button { flex: 1 1 10rem; }
 
