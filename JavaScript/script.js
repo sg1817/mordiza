@@ -5,51 +5,166 @@
 // Número da dona do delivery: 55 + DDD + número, só dígitos.
 const WHATSAPP = "5583991276971";
 
-// ----- TÓPICO 2: taxa de entrega por bairro (valores em reais) -----
+// ----- Taxa de entrega por bairro (valores em reais) -----
 // Para mudar um valor ou adicionar um bairro, edite só esta lista.
 const taxasDeEntrega = {
-  "Pindobal": 2,
-  "Tabuleiro": 3,
-  "Rio do Banco": 3,
-  "Arda": 3,
-  "Boa Vista": 5,
+  "Pindobal": 3,
+  "Tabuleiro": 4,
+  "Rio do Banco": 4,
+  "Arda": 4,
+  "Boa Vista": 4,
 };
 // Valor mínimo dos itens, sem contar a entrega (0 = sem pedido mínimo)
 const PEDIDO_MINIMO = 0;
 
-// ----- TÓPICO 3: horário de funcionamento (formato "HH:MM", todos os dias) -----
-const HORARIO = { abre: "18:30", fechaPedidos: "21:30", entregasAte: "22:00" };
+// ----- Horário de funcionamento (formato "HH:MM", todos os dias) -----
+const HORARIO = { abre: "18:30", fechaPedidos: "22:00", entregasAte: "21:00" };
 
-// ----- TÓPICO 4: chave Pix (telefone) -----
+// ----- Chave Pix (telefone) -----
 // TROCAR pela chave real. Costuma ser +55 + DDD + número.
-const CHAVE_PIX = "+5583999999999";
+const CHAVE_PIX = "+5583991276971";
 
-// NOVO: nome com o qual o carrinho fica guardado no navegador
-const CHAVE_CARRINHO = "mordizza_carrinho";
+// Nome com o qual o carrinho fica guardado no navegador.
+// (v3 porque o formato mudou; carrinhos salvos em versões antigas são ignorados)
+const CHAVE_CARRINHO = "mordizza_carrinho_v3";
+
+// ----- Extras que o cliente escolhe ao adicionar um item -----
+// Cada GRUPO tem uma lista de opções com preço. "gratis" = quantas opções
+// (as mais baratas) não custam nada. Hoje há dois grupos:
+//   molhos    -> nos lanches: 1 molho grátis, os outros custam R$ 2 cada
+//   completos -> nas batatas: nada é grátis, cada um tem o seu preço
+const MOLHOS_GRATIS = 1;
+const PRECO_MOLHO = 2;
+
+const GRUPOS = {
+  molhos: {
+    titulo: "Molhos", // como aparece no carrinho e na mensagem do WhatsApp
+    singular: "molho",
+    plural: "molhos",
+    unidade: "por lanche",
+    semExtras: "Sem molho adicional",
+    gratis: MOLHOS_GRATIS,
+    regra:
+      `Além do molho que já vem no lanche, você pode escolher ` +
+      `<strong>${MOLHOS_GRATIS === 1 ? "1 molho grátis" : MOLHOS_GRATIS + " molhos grátis"}</strong>. ` +
+      `Cada molho a mais custa <strong>${formatar(PRECO_MOLHO)}</strong>.`,
+    opcoes: [
+      { id: "cheddar", nome: "Cheddar cremoso", preco: PRECO_MOLHO },
+      { id: "alho", nome: "Maionese de alho", preco: PRECO_MOLHO },
+      { id: "verde", nome: "Maionese verde", preco: PRECO_MOLHO },
+      { id: "barbecue", nome: "Barbecue", preco: PRECO_MOLHO },
+      { id: "picante", nome: "Molho picante", preco: PRECO_MOLHO },
+    ],
+  },
+  completos: {
+    titulo: "Completos",
+    singular: "completo",
+    plural: "completos",
+    unidade: "por porção",
+    semExtras: "Sem completos",
+    gratis: 0,
+    regra: "Quer completar sua batata? Escolha os que quiser: cada um tem o seu preço.",
+    opcoes: [
+      { id: "cheddar", nome: "Molho cheddar cremoso", preco: 2 },
+      { id: "casa", nome: "Molho da casa", preco: 2 },
+      { id: "calabresa", nome: "Calabresa", preco: 3 },
+      { id: "bacon", nome: "Bacon", preco: 5 },
+    ],
+  },
+};
+
+// Qual grupo cada categoria usa (categoria que não está aqui = adiciona direto, sem janela).
+// Para tirar os molhos do Menu Smash, por exemplo, é só apagar a linha dele.
+const GRUPO_DA_CATEGORIA = {
+  "Menu Clássico": "molhos",
+  "Menu Artesanal": "molhos",
+  "Menu Smash": "molhos",
+  "Batatas": "completos",
+};
+
+// ----- Imagens dos itens -----
+// Pasta das fotos (o index.html fica em html/, então sobe um nível para chegar em img/)
+const PASTA_IMAGENS = "img/";
+// Foto padrão de cada categoria. Para um item ter foto própria, coloque
+// imagem: "arquivo.jpg" nele. Se o arquivo ainda não existir, aparece o emoji.
+const imagensPorCategoria = {
+  "Menu Clássico": "hamburguer.jpg",
+  "Menu Artesanal": "hamburguer.jpg",
+  "Menu Smash": "hamburguer.jpg",
+  "Menu Combos": "combos.jpg",
+  "Batatas": "batata.jpg",
+  "Açaí": "acai.jpg",
+  "Vitaminas": "vitamina.jpg",
+  "Pastéis": "pastel.jpg",
+  "Bebidas": "bebidas.jpg",
+};
 
 // O cardápio é uma lista de objetos. Para mudar preço, adicionar item
 // ou colocar foto, basta editar aqui:
 //   - destaque: true  -> mostra o selo "Popular"
-//   - disponivel: false -> item esgotado (card cinza, sem botão de adicionar)
-//   - imagem: "assets/clássico.jpg" -> usa foto no lugar do emoji
+//   - disponivel: false -> item indisponível (card cinza, sem botão de adicionar)
+//   - imagem: "arquivo.jpg" -> foto própria do item (senão usa a da categoria)
+// A ordem desta lista é a ordem que aparece no site.
 const cardapio = [
-  { id: 1, categoria: "Hambúrgueres", emoji: "🍔", nome: "Clássico", descricao: "Pão, hambúrguer, queijo, alface, tomate e molho da casa", preco: 24.0, destaque: true },
-  { id: 2, categoria: "Hambúrgueres", emoji: "🍔", nome: "Cheddar Bacon", descricao: "Hambúrguer, cheddar, bacon crocante e cebola caramelizada", preco: 29.0 },
-  { id: 3, categoria: "Hambúrgueres", emoji: "🍔", nome: "Duplo", descricao: "Dois hambúrgueres, duas fatias de queijo, picles e molho especial", preco: 34.0 },
-  { id: 4, categoria: "Açaí", emoji: "🍇", nome: "Açaí 300 ml", descricao: "Com granola e banana", preco: 15.0, destaque: true },
-  { id: 5, categoria: "Açaí", emoji: "🍇", nome: "Açaí 500 ml", descricao: "Com granola e banana", preco: 20.0 },
-  { id: 6, categoria: "Açaí", emoji: "🍇", nome: "Açaí 700 ml", descricao: "Com granola e banana", preco: 26.0 },
-  { id: 7, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de carne", descricao: "Carne moída temperada", preco: 9.0 },
-  { id: 8, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de queijo", descricao: "Queijo mussarela derretido", preco: 9.0 },
-  { id: 9, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de frango", descricao: "Frango desfiado com catupiry", preco: 10.0 },
-  { id: 10, categoria: "Bebidas", emoji: "🥤", nome: "Refrigerante lata", descricao: "350 ml", preco: 6.0 },
-  { id: 11, categoria: "Bebidas", emoji: "🧃", nome: "Suco de laranja", descricao: "Natural, 500 ml", preco: 8.0 },
-  { id: 12, categoria: "Bebidas", emoji: "💧", nome: "Água mineral", descricao: "500 ml", preco: 3.0 },
+  // ----- Menu Clássico (TROCAR os preços: "preco: 0" = ainda não definido) -----
+  { id: 1, categoria: "Menu Clássico", emoji: "🍔", nome: "Hambúrguer tradicional", descricao: "Pão, disco de carne, molho especial", preco: 6.00, imagem: "tradicioinal.jpeg" },
+  { id: 2, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Burguer", descricao: "Pão, disco de carne, mussarela, molho especial", preco: 8.00, imagem: "x-burger.jpeg" },
+  { id: 3, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Salada", descricao: "Pão, disco de carne, mussarela, tomate, alface, cebola, molho especial", preco: 9.00, imagem: "x-salada.jpeg" },
+  { id: 4, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Bacon", descricao: "Pão, disco de carne, mussarela, bacon, molho especial", preco: 11.00, destaque: true, imagem: "x-bacon.jpeg" },
+  { id: 5, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Egg", descricao: "Pão, disco de carne, ovo, molho especial", preco: 10.00, imagem: "x-egg.jpeg" },
+  { id: 6, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Cheddar", descricao: "Pão, disco de carne, cheddar, mussarela, molho especial", preco: 9.00, imagem: "x-cheddar.jpeg" },
+  { id: 7, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Calabresa", descricao: "Pão, disco de carne, mussarela, calabresa, molho especial", preco: 10.00, imagem: "mordiza.jpeg" },
+  { id: 8, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Tudo", descricao: "Pão, disco de carne, mussarela, bacon, calabresa, salada, ovo, molho especial", preco: 14.00, imagem: "x-tudo.jpeg" },
+
+  // ----- Menu Artesanal (TROCAR os preços) -----
+  { id: 22, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Clássico", descricao: "Pão Brioche, carne artesanal 120g, cheddar, alface, tomate, cebola, molho especial", preco: 16.00, imagem: "artesnal_classico.jpeg" },
+  { id: 23, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Bacon", descricao: "Pão Brioche, carne artesanal 120g, cheddar, bacon, molho especial", preco: 19.50, imagem: "artesnal_bacon.jpeg" },
+  { id: 24, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Onion", descricao: "Pão Brioche, carne artesanal 120g, cheddar, cebola caramelizada, molho cheddar", preco: 21.00, imagem: "artesnal_onion.jpeg" },
+  { id: 25, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Egg", descricao: "Pão Brioche, carne artesanal 120g g, cheddar, ovo, alface, tomate, cebola, molho especial", preco: 22.00, imagem: "artesanal_egg.jpeg" },
+  { id: 26, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Calabresa Acebolada", descricao: "Pão Brioche, carne artesanal 120g, cheddar, calabresa acebolada, alface, tomate, cebola caramelizada, molho especial", preco: 20.00, imagem: "mordiza.jpeg" },
+  { id: 27, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Catupiry", descricao: "Pão Brioche, carne artesanal 120g, cheddar, catupiry cremoso, alface, tomate, cebola", preco: 19.50, imagem: "mordiza.jpeg" },
+  { id: 28, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Italiano", descricao: "Pão Brioche, carne artesanal 120g, cheddar, tomate, manjericão, molho de alho", preco: 22.00, imagem: "mordiza.jpeg" },
+  { id: 29, categoria: "Menu Artesanal", emoji: "🍔", nome: "Mordix", descricao: "Pão Brioche, carne artesanal 120g, cheddar, ovo, bacon, calabresa, alface, tomate, cebola caramelizada, molho especial", preco: 25.00, imagem: "mordiza.jpeg" },
+
+  // ----- Menu Smash (TROCAR os preços) -----
+  { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "smash_cheddar.jpeg" },
+  { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "smash_bacon.jpeg" },
+  { id: 32, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Onion", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, cebola caramelizada, molho especial da casa", preco: 21.00, imagem: "smash_onion.jpeg" },
+
+  // ----- Menu Combos -----
+  { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batatinha", descricao: "Refrigerante em lata e batatinha", preco: 12.0, imagem: "mordiza.jpeg" },
+
+  // ----- Batatas (a mais cara fica na frente) -----
+  { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
+  { id: 35, categoria: "Batatas", emoji: "🍟", nome: "Batata pequena", descricao: "Porção pequena", preco: 8.0, imagem: "batata.jpeg" },
+
+  // ----- Açaí -----
+  { id: 9, categoria: "Açaí", emoji: "🍇", nome: "Açaí 180 ml", descricao: "Açaí no copo", preco: 4.0, imagem: "acai.jpeg", posicao: "center 55%" },
+  { id: 10, categoria: "Açaí", emoji: "🍇", nome: "Açaí 300 ml", descricao: "Açaí no copo", preco: 7.0, destaque: true, imagem: "acai.jpeg", posicao: "center 55%" },
+  { id: 11, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 300 ml", descricao: "Açaí energético", preco: 8.0, imagem: "acai_energetico.jpeg" },
+  { id: 12, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 500 ml", descricao: "Açaí energético", preco: 12.0, imagem: "acai_energetico.jpeg" },
+  { id: 13, categoria: "Açaí", emoji: "🥡", nome: "Marmita de açaí", descricao: "Açaí na marmita", preco: 20.0, imagem: "marmita.jpeg" },
+
+  // ----- Vitaminas -----
+  { id: 14, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 300 ml", descricao: "Guaraná da Amazônia", preco: 7.0, imagem: "vitamina.jpeg" },
+  { id: 15, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 500 ml", descricao: "Guaraná da Amazônia", preco: 10.0, imagem: "vitamina.jpeg" },
+
+  // ----- Pastéis (indisponíveis no momento: para liberar, apague "disponivel: false") -----
+  { id: 16, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de carne", descricao: "Carne moída temperada", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
+  { id: 17, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de queijo", descricao: "Queijo mussarela derretido", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
+  { id: 18, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de frango", descricao: "Frango desfiado com catupiry", preco: 10.0, disponivel: false, imagem: "mordiza.jpeg" },
+
+  // ----- Bebidas -----
+  { id: 19, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
+  { id: 20, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
+  { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, imagem: "guarana.jpeg" },
 ];
 
-// O carrinho guarda só { idDoItem: quantidade }.
-// Ex.: { 1: 2, 10: 1 } = 2 Clássicos e 1 refrigerante.
-let carrinho = {};
+// O carrinho é uma lista de "linhas": { chave, id, qtd, extras }.
+// Mesmo item + mesmos extras = mesma linha (a quantidade sobe).
+// Mesmo item com extras diferentes = linhas separadas.
+// Ex.: [{ chave: "4|alho", id: 4, qtd: 2, extras: ["alho"] }]
+let carrinho = [];
 let filtroAtual = "Todos";
 
 // ============================================================
@@ -65,16 +180,50 @@ function buscarItem(id) {
   return cardapio.find((item) => item.id === id);
 }
 
+// ----- extras (molhos / completos) -----
+// Grupo de extras do item (null = o item não tem extras)
+function grupoDoItem(item) {
+  return GRUPOS[GRUPO_DA_CATEGORIA[item.categoria]] || null;
+}
+
+function nomeDoExtra(grupo, id) {
+  return grupo.opcoes.find((o) => o.id === id).nome;
+}
+
+// Quanto custam os extras escolhidos: os "gratis" mais baratos não entram na conta
+function custoDosExtras(grupo, ids) {
+  if (!grupo) return 0;
+  const precos = grupo.opcoes
+    .filter((o) => ids.includes(o.id))
+    .map((o) => o.preco)
+    .sort((a, b) => a - b);
+  return precos.slice(grupo.gratis).reduce((soma, preco) => soma + preco, 0);
+}
+
+// Garante uma lista válida, sem repetidos e sempre na ordem do grupo
+function normalizarExtras(grupo, lista) {
+  if (!grupo || !Array.isArray(lista)) return [];
+  return grupo.opcoes.filter((o) => lista.includes(o.id)).map((o) => o.id);
+}
+
+// ----- carrinho -----
+function chaveDaLinha(id, extras) {
+  return [id, ...extras].join("|");
+}
+
+// Preço de UMA unidade da linha: preço do item + extras
+function precoUnitario(linha) {
+  const item = buscarItem(linha.id);
+  return item.preco + custoDosExtras(grupoDoItem(item), linha.extras);
+}
+
 function totalDeItens() {
-  return Object.values(carrinho).reduce((soma, qtd) => soma + qtd, 0);
+  return carrinho.reduce((soma, linha) => soma + linha.qtd, 0);
 }
 
 // Soma só os itens (sem a entrega)
 function subtotalDosItens() {
-  return Object.entries(carrinho).reduce(
-    (soma, [id, qtd]) => soma + buscarItem(Number(id)).preco * qtd,
-    0
-  );
+  return carrinho.reduce((soma, linha) => soma + precoUnitario(linha) * linha.qtd, 0);
 }
 
 // Bairro escolhido no formulário ("" se o cliente ainda não escolheu)
@@ -105,16 +254,35 @@ function lojaAberta() {
   return minutos >= emMinutos(HORARIO.abre) && minutos < emMinutos(HORARIO.fechaPedidos);
 }
 
-// Soma (+1) ou subtrai (-1) do carrinho e redesenha a tela
-function alterarQuantidade(id, delta) {
-  if (delta > 0 && buscarItem(id).disponivel === false) return; // NOVO: item esgotado
-  const nova = (carrinho[id] || 0) + delta;
-  if (nova <= 0) delete carrinho[id];
-  else carrinho[id] = nova;
+// Coloca no carrinho (sem redesenhar a tela): soma na linha igual, ou cria uma linha nova
+function adicionarLinha(id, extras, qtd) {
+  const extrasOk = normalizarExtras(grupoDoItem(buscarItem(id)), extras);
+  const chave = chaveDaLinha(id, extrasOk);
+  const existente = carrinho.find((linha) => linha.chave === chave);
+  if (existente) existente.qtd += qtd;
+  else carrinho.push({ chave, id, qtd, extras: extrasOk });
+}
+
+// Adiciona UMA unidade (com os extras escolhidos) e avisa o cliente
+function adicionarAoCarrinho(id, extras) {
+  const item = buscarItem(id);
+  if (item.disponivel === false) return; // item indisponível
+  adicionarLinha(id, extras, 1);
+  atualizarTela();
+  mostrarAviso(`${item.nome} adicionado!`);
+}
+
+// Soma (+1) ou subtrai (-1) de uma linha do carrinho
+function alterarQuantidade(chave, delta) {
+  const linha = carrinho.find((l) => l.chave === chave);
+  if (!linha) return;
+  if (delta > 0 && buscarItem(linha.id).disponivel === false) return;
+  linha.qtd += delta;
+  if (linha.qtd <= 0) carrinho = carrinho.filter((l) => l !== linha);
   atualizarTela();
 }
 
-// NOVO: guarda o carrinho no navegador para não perder ao atualizar a página
+// Guarda o carrinho no navegador para não perder ao atualizar a página
 function salvarCarrinho() {
   try {
     localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
@@ -123,22 +291,23 @@ function salvarCarrinho() {
   }
 }
 
-// NOVO: recupera o carrinho guardado, ignorando itens que não existem mais ou estão esgotados
+// Recupera o carrinho guardado, ignorando itens que não existem mais ou estão indisponíveis
 function carregarCarrinho() {
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
-    if (!salvo || typeof salvo !== "object" || Array.isArray(salvo)) return; // formato inesperado
-    Object.entries(salvo).forEach(([id, qtd]) => {
-      const item = buscarItem(Number(id));
-      const valido = item && item.disponivel !== false && Number.isInteger(qtd) && qtd > 0 && qtd <= 99;
-      if (valido) carrinho[id] = qtd;
+    if (!Array.isArray(salvo)) return; // formato inesperado
+    salvo.forEach((linha) => {
+      const item = linha && buscarItem(linha.id);
+      const qtdOk = linha && Number.isInteger(linha.qtd) && linha.qtd > 0 && linha.qtd <= 99;
+      if (!item || item.disponivel === false || !qtdOk) return;
+      adicionarLinha(item.id, linha.extras, linha.qtd);
     });
   } catch {
     // dado guardado estava corrompido: começa com o carrinho vazio
   }
 }
 
-// NOVO: aviso rápido no topo ("Clássico adicionado!")
+// Aviso rápido no topo ("X-Bacon adicionado!")
 let timerAviso;
 function mostrarAviso(texto) {
   const aviso = document.getElementById("aviso");
@@ -146,6 +315,12 @@ function mostrarAviso(texto) {
   aviso.classList.add("visivel");
   clearTimeout(timerAviso); // se clicar de novo, reinicia a contagem
   timerAviso = setTimeout(() => aviso.classList.remove("visivel"), 1500);
+}
+
+// Foto do item: a própria, ou a da categoria (null = sem foto, usa o emoji)
+function imagemDoItem(item) {
+  const arquivo = item.imagem || imagensPorCategoria[item.categoria];
+  return arquivo ? PASTA_IMAGENS + arquivo : null;
 }
 
 // ============================================================
@@ -167,17 +342,18 @@ function renderCardapio() {
 
   document.getElementById("cardapio-lista").innerHTML = itens
     .map((i) => {
-      const esgotado = i.disponivel === false; // NOVO
+      const indisponivel = i.disponivel === false;
+      const foto = imagemDoItem(i);
       return `
-      <article class="card ${esgotado ? "esgotado" : ""}">
+      <article class="card ${indisponivel ? "indisponivel" : ""}">
         <div class="card-img">
-          ${esgotado ? '<span class="selo esgotado">Esgotado</span>' : i.destaque ? '<span class="selo">Popular</span>' : ""}
-          ${i.imagem ? `<img src="${i.imagem}" alt="${i.nome}" loading="lazy">` : `<span class="emoji">${i.emoji}</span>`}
+          ${indisponivel ? '<span class="selo indisponivel">Indisponível</span>' : i.destaque ? '<span class="selo">Popular</span>' : ""}
+          ${foto ? `<img src="${foto}" alt="${i.nome}" data-emoji="${i.emoji}" ${i.posicao ? `style="object-position:${i.posicao}"` : ""} loading="lazy">` : `<span class="emoji">${i.emoji}</span>`}
         </div>
         <h3>${i.nome}</h3>
         <p>${i.descricao}</p>
         <strong class="preco">${formatar(i.preco)}</strong>
-        <button class="principal" data-add="${i.id}" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>
+        <button class="principal" data-add="${i.id}" ${indisponivel ? "disabled" : ""}>${indisponivel ? "Indisponível" : "Adicionar"}</button>
       </article>`;
     })
     .join("");
@@ -185,21 +361,24 @@ function renderCardapio() {
 
 function renderCarrinho() {
   const lista = document.getElementById("lista-carrinho");
-  const ids = Object.keys(carrinho);
 
-  lista.innerHTML = ids.length
-    ? ids
-        .map((id) => {
-          const item = buscarItem(Number(id));
+  lista.innerHTML = carrinho.length
+    ? carrinho
+        .map((linha) => {
+          const item = buscarItem(linha.id);
+          const grupo = grupoDoItem(item);
+          const extras = linha.extras.length
+            ? `<small class="extras-linha">${grupo.titulo}: ${linha.extras.map((id) => nomeDoExtra(grupo, id)).join(", ")}</small>`
+            : "";
           return `
           <li>
-            <span class="nome">${item.nome}</span>
+            <span class="nome">${item.nome}${extras}</span>
             <span class="qtd">
-              <button data-menos="${id}" aria-label="Remover um ${item.nome}">−</button>
-              ${carrinho[id]}
-              <button data-mais="${id}" aria-label="Adicionar um ${item.nome}">+</button>
+              <button data-menos="${linha.chave}" aria-label="Remover um ${item.nome}">−</button>
+              ${linha.qtd}
+              <button data-mais="${linha.chave}" aria-label="Adicionar um ${item.nome}">+</button>
             </span>
-            <span class="subtotal">${formatar(item.preco * carrinho[id])}</span>
+            <span class="subtotal">${formatar(precoUnitario(linha) * linha.qtd)}</span>
           </li>`;
         })
         .join("")
@@ -235,17 +414,95 @@ function atualizarTela() {
   document.getElementById("barra-qtd").textContent = qtd + (qtd === 1 ? " item" : " itens");
   document.getElementById("barra-total").textContent = formatar(subtotalDosItens());
   renderCarrinho();
-  salvarCarrinho(); // NOVO
+  salvarCarrinho();
 }
 
 // ============================================================
-// 4. ENVIAR PARA O WHATSAPP
+// 4. JANELA DE EXTRAS (molhos nos lanches, completos nas batatas)
+// ============================================================
+
+const janelaExtras = document.getElementById("janela-extras");
+const formExtras = document.getElementById("form-extras");
+let itemEmEscolha = null; // item cujos extras o cliente está escolhendo
+let grupoEmEscolha = null; // grupo de extras desse item
+
+// Monta o texto da regra e a lista de opções (checkboxes) do grupo
+function montarExtras(grupo) {
+  document.getElementById("extras-regra").innerHTML = grupo.regra;
+  document.getElementById("lista-extras").innerHTML = grupo.opcoes
+    .map(
+      (o) => `
+      <label class="extra">
+        <input type="checkbox" name="extra" value="${o.id}">
+        <span>${o.nome}</span>
+        ${grupo.gratis === 0 ? `<span class="extra-preco">+${formatar(o.preco)}</span>` : ""}
+      </label>`
+    )
+    .join("");
+}
+
+function extrasMarcados() {
+  return [...formExtras.querySelectorAll('input[name="extra"]:checked')].map((input) => input.value);
+}
+
+// Mostra quantos foram escolhidos, quanto custam e o preço do item
+function atualizarResumoExtras() {
+  const grupo = grupoEmEscolha;
+  const marcados = extrasMarcados();
+  const qtd = marcados.length;
+  const custo = custoDosExtras(grupo, marcados);
+
+  let texto = `Nenhum ${grupo.singular} escolhido`;
+  if (qtd > 0) {
+    texto = `${qtd} ${qtd === 1 ? grupo.singular + " escolhido" : grupo.plural + " escolhidos"}`;
+    if (grupo.gratis > 0) {
+      const gratis = Math.min(qtd, grupo.gratis);
+      const pagos = qtd - gratis;
+      texto += `: ${gratis} grátis`;
+      if (pagos > 0) texto += ` + ${pagos} ${pagos === 1 ? "extra" : "extras"} (${formatar(custo)})`;
+    } else {
+      texto += `: ${formatar(custo)}`;
+    }
+  }
+  document.getElementById("extras-resumo").textContent = texto;
+  document.getElementById("extras-total").textContent = formatar(itemEmEscolha.preco + custo);
+}
+
+function abrirExtras(item, grupo) {
+  itemEmEscolha = item;
+  grupoEmEscolha = grupo;
+  document.getElementById("extras-titulo").textContent = item.nome;
+  montarExtras(grupo); // recria a lista, então começa sem nada marcado
+  atualizarResumoExtras();
+  janelaExtras.showModal();
+}
+
+// Clicou em "Adicionar": item com extras abre a janela, o resto vai direto ao carrinho
+function iniciarAdicao(id) {
+  const item = buscarItem(id);
+  const grupo = grupoDoItem(item);
+  if (grupo) abrirExtras(item, grupo);
+  else adicionarAoCarrinho(id, []);
+}
+
+// ============================================================
+// 5. ENVIAR PARA O WHATSAPP
 // ============================================================
 
 function montarMensagem(dados) {
-  const linhas = Object.entries(carrinho).map(([id, qtd]) => {
-    const item = buscarItem(Number(id));
-    return `${qtd}x ${item.nome} - ${formatar(item.preco * qtd)}`;
+  const linhas = carrinho.map((linha) => {
+    const item = buscarItem(linha.id);
+    const grupo = grupoDoItem(item);
+    let texto = `${linha.qtd}x ${item.nome} - ${formatar(precoUnitario(linha) * linha.qtd)}`;
+
+    // itens com extras: sempre diz o que foi escolhido (ou que não foi nada)
+    if (grupo) {
+      const custo = custoDosExtras(grupo, linha.extras);
+      texto += linha.extras.length
+        ? `\n_${grupo.titulo}: ${linha.extras.map((id) => nomeDoExtra(grupo, id)).join(", ")}${custo ? ` (+${formatar(custo)} ${grupo.unidade})` : ""}_`
+        : `\n_${grupo.semExtras}_`;
+    }
+    return texto;
   });
 
   let msg = "*Novo pedido - Mordizza Burger*\n\n";
@@ -303,7 +560,7 @@ function enviarPedido(evento) {
 }
 
 // ============================================================
-// 5. EVENTOS (o que acontece quando o cliente clica)
+// 6. EVENTOS (o que acontece quando o cliente clica)
 // ============================================================
 
 const janela = document.getElementById("janela-carrinho");
@@ -312,12 +569,9 @@ const janela = document.getElementById("janela-carrinho");
 // (Adicionar, + , − e filtros de categoria)
 document.addEventListener("click", (e) => {
   const { add, mais, menos, filtro } = e.target.dataset;
-  if (add) {
-    alterarQuantidade(Number(add), 1);
-    mostrarAviso(`${buscarItem(Number(add)).nome} adicionado!`); // NOVO
-  }
-  if (mais) alterarQuantidade(Number(mais), 1);
-  if (menos) alterarQuantidade(Number(menos), -1);
+  if (add) iniciarAdicao(Number(add));
+  if (mais) alterarQuantidade(mais, 1);
+  if (menos) alterarQuantidade(menos, -1);
   if (filtro) {
     filtroAtual = filtro;
     renderFiltros();
@@ -325,13 +579,37 @@ document.addEventListener("click", (e) => {
   }
 });
 
+// Se a foto de um item ainda não existe, troca pelo emoji
+// (o evento "error" não "borbulha", por isso o "true" no final)
+document.addEventListener(
+  "error",
+  (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.closest(".card-img")) return;
+    const emoji = document.createElement("span");
+    emoji.className = "emoji";
+    emoji.textContent = img.dataset.emoji || "🍽️";
+    img.replaceWith(emoji);
+  },
+  true
+);
+
 document.getElementById("btn-carrinho").addEventListener("click", () => janela.showModal());
 document.getElementById("btn-carrinho-topo").addEventListener("click", () => janela.showModal());
 document.getElementById("btn-fechar").addEventListener("click", () => janela.close());
 document.getElementById("form-pedido").addEventListener("submit", enviarPedido);
 document.getElementById("link-whats").href = `https://wa.me/${WHATSAPP}`;
 
-// NOVO: botão flutuante do WhatsApp (mensagem já preenchida) e horário no rodapé
+// ----- Extras: atualiza o resumo a cada clique e adiciona ao confirmar -----
+formExtras.addEventListener("change", atualizarResumoExtras);
+formExtras.addEventListener("submit", (e) => {
+  e.preventDefault();
+  adicionarAoCarrinho(itemEmEscolha.id, extrasMarcados());
+  janelaExtras.close();
+});
+document.getElementById("btn-cancelar-extras").addEventListener("click", () => janelaExtras.close());
+
+// Botão flutuante do WhatsApp (mensagem já preenchida) e horário no rodapé
 const mensagemDuvida = "Olá! Vim pelo site da Mordizza e tenho uma dúvida.";
 document.getElementById("whats-flutuante").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagemDuvida)}`;
 document.getElementById("info-horario").textContent =
@@ -368,7 +646,7 @@ document.getElementById("btn-copiar-pix").addEventListener("click", async (e) =>
 });
 
 // Início
-carregarCarrinho(); // NOVO: recupera o carrinho salvo antes de desenhar a tela
+carregarCarrinho(); // recupera o carrinho salvo antes de desenhar a tela
 renderStatusLoja();
 setInterval(renderStatusLoja, 60 * 1000); // confere o horário a cada minuto
 renderFiltros();

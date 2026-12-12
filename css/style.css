@@ -62,26 +62,25 @@ button, .principal {
 
 /* ---------- Hero ---------- */
 .hero {
-  background: linear-gradient(135deg, var(--marrom), #2e0f06);
+  /* Foto do banner: salve como img/banner.jpg. A camada escura por cima deixa o texto
+     legível; se a foto ainda não existir, aparece só o marrom. */
+  background:
+    linear-gradient(90deg, rgba(46, 15, 6, 0.92) 0%, rgba(46, 15, 6, 0.72) 45%, rgba(46, 15, 6, 0.1) 100%),
+    url("../img/smash_onion.jpeg") center / cover no-repeat,
+    #2e0f06;
   color: #fff; padding: 2.5rem 1.25rem 3.5rem;
   border-radius: 0 0 2.5rem 2.5rem;
-  display: grid; gap: 2rem; align-items: center;
+  display: grid; align-items: center;
+  min-height: 26rem;
 }
+.hero-texto { max-width: 34rem; }
 .chamada { color: var(--laranja); font-weight: 700; margin: 0 0 0.75rem; }
 .hero h1 { font-size: clamp(2.6rem, 10vw, 4.5rem); line-height: 1.05; }
 .hero h1 .script { font-size: 1.25em; }
 .hero p { max-width: 36ch; opacity: 0.9; }
-.hero-img {
-  justify-self: center; width: min(70vw, 22rem); aspect-ratio: 1;
-  display: grid; place-items: center; font-size: clamp(7rem, 30vw, 11rem);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--laranja) 0%, var(--vermelho) 80%);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-.hero-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
 @media (min-width: 800px) {
-  .hero { grid-template-columns: 1.1fr 1fr; padding: 4rem 3rem 5rem; }
+  .hero { padding: 4rem 3rem 5rem; min-height: 30rem; }
 }
 
 /* ---------- Cardápio ---------- */
@@ -95,15 +94,10 @@ button, .principal {
 
 .grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .card { background: var(--papel); border-radius: 1.25rem; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
-.card-img {
-  position: relative; height: 9.5rem; border-radius: 0.9rem; overflow: hidden;
-  background: linear-gradient(135deg, var(--laranja), #fbc66d);
-  display: grid; place-items: center;
-}
-.card-img img { width: 100%; height: 100%; object-fit: cover; }
-.emoji { font-size: 4.5rem; }
-.selo { position: absolute; top: 0.5rem; left: 0.5rem; background: var(--vermelho); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.7rem; border-radius: 999px; }
-.card h3 { font-size: 1.25rem; margin-top: 0.4rem; }
+.card-img { position: relative; height: 11rem; border-radius: 0.9rem; overflow: hidden;
+  background: linear-gradient(135deg, var(--laranja), #fbc66d); display: grid; place-items: center; }
+.card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
+.selo { position: absolute; z-index: 1; top: 0.5rem; left: 0.5rem; background: var(--vermelho); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.7rem; border-radius: 999px; }
 .card p { margin: 0; font-size: 0.9rem; opacity: 0.75; flex: 1; }
 .preco { font-size: 1.2rem; }
 .card .principal { width: 100%; margin-top: 0.4rem; }
@@ -130,7 +124,7 @@ dialog .status-loja { border-radius: 0.6rem; margin: 0 0 1rem; }
 .vantagens { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); font-weight: 500; }
 .rodape p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
 
-/* NOVO: contato no rodapé */
+/* contato no rodapé */
 .contato-info {
   display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   max-width: 52rem; margin: 1.25rem auto; padding: 1.25rem 0;
@@ -140,13 +134,13 @@ dialog .status-loja { border-radius: 0.6rem; margin: 0 0 1rem; }
 .contato-info p { font-size: 0.95rem; opacity: 1; }
 .contato-info a { text-decoration: underline; }
 
-/* NOVO: item esgotado */
-.card.esgotado .card-img { filter: grayscale(1); opacity: 0.55; }
-.card.esgotado h3, .card.esgotado p { opacity: 0.6; }
-.selo.esgotado { background: #6b6b66; }
+/* item indisponível */
+.card.indisponivel .card-img { filter: grayscale(1); opacity: 0.55; }
+.card.indisponivel h3, .card.indisponivel p { opacity: 0.6; }
+.selo.indisponivel { background: #6b6b66; }
 .principal:disabled { background: #cfc4b4; color: #7a6a5a; cursor: not-allowed; }
 
-/* NOVO: aviso "Adicionado!" (aparece no topo por 1,5 s) */
+/* aviso "Adicionado!" (aparece no topo por 1,5 s) */
 .aviso {
   position: fixed; top: 4.5rem; left: 50%; z-index: 9;
   transform: translate(-50%, -0.75rem); opacity: 0; pointer-events: none;
@@ -156,7 +150,7 @@ dialog .status-loja { border-radius: 0.6rem; margin: 0 0 1rem; }
 }
 .aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
 
-/* NOVO: botão flutuante do WhatsApp (sobe quando a barra do carrinho aparece) */
+/* botão flutuante do WhatsApp (sobe quando a barra do carrinho aparece) */
 .whats-flutuante {
   position: fixed; right: 1rem; bottom: 1rem; z-index: 6;
   width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #25d366;
@@ -204,13 +198,37 @@ form input, form select, form textarea {
 .acoes { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .acoes button { flex: 1 1 10rem; }
 
+/* NOVO: janela de extras (molhos / completos) */
+.extras-regra { margin: 0 0 0.75rem; font-size: 0.95rem; }
+.extra {
+  display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; padding: 0.7rem 0.9rem;
+  border: 2px solid var(--bege); border-radius: 0.75rem; background: #fff; cursor: pointer; font-weight: 500;
+}
+.extra input { width: 1.4rem; height: 1.4rem; margin: 0; padding: 0; flex: none; accent-color: var(--vermelho); }
+.extra:has(input:checked) { border-color: var(--vermelho); background: #fff3ec; }
+.extra-preco { margin-left: auto; font-weight: 700; }
+.extras-resumo { margin: 0.9rem 0 0; font-size: 0.9rem; opacity: 0.85; text-align: center; }
+.extras-linha { display: block; font-size: 0.8rem; font-weight: 400; opacity: 0.75; }
+
 /* ---------- Celular ---------- */
 @media (max-width: 560px) {
   .topo nav { display: none; }
-  .hero { padding: 2rem 1.25rem 3rem; border-radius: 0 0 1.75rem 1.75rem; }
+  .hero {
+    padding: 2rem 1.25rem 3rem; border-radius: 0 0 1.75rem 1.75rem; min-height: 0;
+    /* no celular o texto ocupa a largura toda, então a camada escura é uniforme */
+    background:
+      linear-gradient(rgba(46, 15, 6, 0.8), rgba(46, 15, 6, 0.8)),
+      url("../img/smash_onion.jpeg") center / cover no-repeat,
+      #2e0f06;
+  }
   .hero .principal { width: 100%; }
   .secao { padding: 2rem 1rem; }
   .secao h2 { font-size: 2rem; }
+
+  /* filtros: uma fileira que rola para o lado (são muitas categorias) */
+  .filtros { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding-inline: 1rem; scrollbar-width: none; }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtro { flex: none; }
 
   /* cardápio em 2 colunas, cards mais compactos */
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
