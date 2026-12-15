@@ -8,7 +8,7 @@ const WHATSAPP = "5583991276971";
 // ----- Taxa de entrega por bairro (valores em reais) -----
 // Para mudar um valor ou adicionar um bairro, edite só esta lista.
 const taxasDeEntrega = {
-  "Pindobal": 3,
+  "Pindobal (sem taxa de entrega)": 0,
   "Tabuleiro": 4,
   "Rio do Banco": 4,
   "Arda": 4,
@@ -127,12 +127,12 @@ const cardapio = [
   { id: 29, categoria: "Menu Artesanal", emoji: "🍔", nome: "Mordix", descricao: "Pão Brioche, carne artesanal 120g, cheddar, ovo, bacon, calabresa, alface, tomate, cebola caramelizada, molho especial", preco: 25.00, imagem: "mordiza.jpeg" },
 
   // ----- Menu Smash (TROCAR os preços) -----
-  { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "smash_cheddar.jpeg" },
-  { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "smash_bacon.jpeg" },
+  { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "mordiza.jpeg" },
+  { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "mordiza.jpeg" },
   { id: 32, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Onion", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, cebola caramelizada, molho especial da casa", preco: 21.00, imagem: "smash_onion.jpeg" },
 
   // ----- Menu Combos -----
-  { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batatinha", descricao: "Refrigerante em lata e batatinha", preco: 12.0, imagem: "mordiza.jpeg" },
+  { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batatinha", descricao: "Refrigerante em lata e batatinha", preco: 10.0, imagem: "mordiza.jpeg" },
 
   // ----- Batatas (a mais cara fica na frente) -----
   { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
@@ -158,6 +158,10 @@ const cardapio = [
   { id: 19, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
   { id: 20, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
   { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, imagem: "guarana.jpeg" },
+
+  // ----- Açai na Garrafa -----
+  { id: 22, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 5.0, imagem: "garrafa.jpg" },
+  { id: 23, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 10.0, imagem: "garrafa.jpg" },
 ];
 
 // O carrinho é uma lista de "linhas": { chave, id, qtd, extras }.
