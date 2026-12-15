@@ -30,9 +30,11 @@ const CHAVE_CARRINHO = "mordizza_carrinho_v3";
 
 // ----- Extras que o cliente escolhe ao adicionar um item -----
 // Cada GRUPO tem uma lista de opções com preço. "gratis" = quantas opções
-// (as mais baratas) não custam nada. Hoje há dois grupos:
+// (as mais baratas) não custam nada. Hoje há três grupos:
 //   molhos    -> nos lanches: 1 molho grátis, os outros custam R$ 2 cada
 //   completos -> nas batatas: nada é grátis, cada um tem o seu preço
+//   cachorro  -> no cachorro quente: 5 complementos e 3 molhos grátis,
+//                o que passar disso custa R$ 1 cada ("gratisPorSecao")
 const MOLHOS_GRATIS = 1;
 const PRECO_MOLHO = 2;
 
@@ -65,10 +67,40 @@ const GRUPOS = {
     gratis: 0,
     regra: "Quer completar sua batata? Escolha os que quiser: cada um tem o seu preço.",
     opcoes: [
-      { id: "cheddar", nome: "Molho cheddar cremoso", preco: 2 },
-      { id: "casa", nome: "Molho da casa", preco: 2 },
+      { id: "cheddar", nome: "Molho cheddar cremoso", preco: 1 },
+      { id: "casa", nome: "Molho da casa", preco: 1 },
       { id: "calabresa", nome: "Calabresa", preco: 3 },
-      { id: "bacon", nome: "Bacon", preco: 5 },
+      { id: "bacon", nome: "Bacon", preco: 3 },
+    ],
+  },
+  cachorro: {
+    titulo: "Complementos e molhos",
+    singular: "adicional",
+    plural: "adicionais",
+    unidade: "por cachorro-quente",
+    semExtras: "Sem complementos e sem molhos",
+    gratis: 0, // fica 0 porque os grátis são contados por seção (linha abaixo)
+    gratisPorSecao: { Complementos: 5, Molhos: 3 },
+    regra:
+      "Monte do seu jeito! Escolha <strong>5 complementos grátis</strong> e " +
+      "<strong>3 molhos grátis</strong>. Cada um a mais custa <strong>R$ 1,00</strong>.",
+    // "secao" cria o título (Complementos / Molhos) na janela.
+    opcoes: [
+      { id: "c-batata-palha", secao: "Complementos", nome: "Batata palha", preco: 1 },
+      { id: "c-mussarela", secao: "Complementos", nome: "Queijo mussarela", preco: 1 },
+      { id: "c-presunto", secao: "Complementos", nome: "Presunto", preco: 1 },
+      { id: "c-bacon", secao: "Complementos", nome: "Bacon picado", preco: 1 },
+      { id: "c-calabresa", secao: "Complementos", nome: "Calabresa", preco: 1 },
+      { id: "c-pure", secao: "Complementos", nome: "Purê de batata", preco: 1 },
+      { id: "c-ovo-codorna", secao: "Complementos", nome: "Ovo de codorna", preco: 1 },
+      { id: "c-queijo-ralado", secao: "Complementos", nome: "Queijo ralado", preco: 1 },
+      { id: "m-maionese", secao: "Molhos", nome: "Maionese", preco: 1 },
+      { id: "m-ketchup", secao: "Molhos", nome: "Ketchup", preco: 1 },
+      { id: "m-mostarda", secao: "Molhos", nome: "Mostarda", preco: 1 },
+      { id: "m-requeijao", secao: "Molhos", nome: "Requeijão cremoso", preco: 1 },
+      { id: "m-maionese-temperada", secao: "Molhos", nome: "Maionese temperada", preco: 1 },
+      { id: "m-alho", secao: "Molhos", nome: "Molho de alho", preco: 1 },
+      { id: "m-cheddar", secao: "Molhos", nome: "Cheddar cremoso", preco: 1 },
     ],
   },
 };
@@ -80,6 +112,7 @@ const GRUPO_DA_CATEGORIA = {
   "Menu Artesanal": "molhos",
   "Menu Smash": "molhos",
   "Batatas": "completos",
+  "Cachorro Quente": "cachorro",
 };
 
 // ----- Imagens dos itens -----
@@ -132,7 +165,9 @@ const cardapio = [
   { id: 32, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Onion", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, cebola caramelizada, molho especial da casa", preco: 21.00, imagem: "smash_onion.jpeg" },
 
   // ----- Menu Combos -----
-  { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batatinha", descricao: "Refrigerante em lata e batatinha", preco: 10.0, imagem: "mordiza.jpeg" },
+  { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batata pequena", descricao: "Coca-Cola em lata e batata pequena", preco: 10.0, imagem: "mordiza.jpeg" },
+  { id: 36, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batata grande", descricao: "Duas Coca-Cola em lata e batata grande", preco: 22.0, imagem: "mordiza.jpeg" },
+  { id: 40, categoria: "Menu Combos", emoji: "🌭", nome: "2 cachorros-quentes + 2 refri lata", descricao: "Coca-Cola 2L e batata grande", preco: 20.0, imagem: "combo_cachorro.jpg" },
 
   // ----- Batatas (a mais cara fica na frente) -----
   { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
@@ -150,9 +185,9 @@ const cardapio = [
   { id: 15, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 500 ml", descricao: "Guaraná da Amazônia", preco: 10.0, imagem: "vitamina.jpeg" },
 
   // ----- Pastéis (indisponíveis no momento: para liberar, apague "disponivel: false") -----
-  { id: 16, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de carne", descricao: "Carne moída temperada", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
-  { id: 17, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de queijo", descricao: "Queijo mussarela derretido", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
-  { id: 18, categoria: "Pastéis", emoji: "🥟", nome: "Pastel de frango", descricao: "Frango desfiado com catupiry", preco: 10.0, disponivel: false, imagem: "mordiza.jpeg" },
+  { id: 16, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de carne", descricao: "Carne moída temperada", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
+  { id: 17, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
+  { id: 18, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de frango", descricao: "Frango desfiado com catupiry", preco: 10.0, disponivel: false, imagem: "mordiza.jpeg" },
 
   // ----- Bebidas -----
   { id: 19, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
@@ -160,8 +195,11 @@ const cardapio = [
   { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, imagem: "guarana.jpeg" },
 
   // ----- Açai na Garrafa -----
-  { id: 22, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 5.0, imagem: "garrafa.jpg" },
-  { id: 23, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 10.0, imagem: "garrafa.jpg" },
+  { id: 37, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 5.0, imagem: "garrafa.jpg" },
+  { id: 38, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 10.0, imagem: "garrafa.jpg" },
+
+  // ---- Cachorro Quente -----
+  { id: 39, categoria: "Cachorro Quente", emoji: "🌭", nome: "Cachorro Quente Tradicional", descricao: "Pão, salsicha, molho especial", preco: 6.0, imagem: "cachorro.jpg" },
 ];
 
 // O carrinho é uma lista de "linhas": { chave, id, qtd, extras }.
@@ -184,7 +222,7 @@ function buscarItem(id) {
   return cardapio.find((item) => item.id === id);
 }
 
-// ----- extras (molhos / completos) -----
+// ----- extras (molhos / completos / complementos) -----
 // Grupo de extras do item (null = o item não tem extras)
 function grupoDoItem(item) {
   return GRUPOS[GRUPO_DA_CATEGORIA[item.categoria]] || null;
@@ -197,10 +235,21 @@ function nomeDoExtra(grupo, id) {
 // Quanto custam os extras escolhidos: os "gratis" mais baratos não entram na conta
 function custoDosExtras(grupo, ids) {
   if (!grupo) return 0;
-  const precos = grupo.opcoes
-    .filter((o) => ids.includes(o.id))
-    .map((o) => o.preco)
-    .sort((a, b) => a - b);
+  const escolhidas = grupo.opcoes.filter((o) => ids.includes(o.id));
+
+  // grupos com grátis separados por seção (cachorro quente)
+  if (grupo.gratisPorSecao) {
+    return Object.entries(grupo.gratisPorSecao).reduce((soma, [secao, gratis]) => {
+      const precos = escolhidas
+        .filter((o) => o.secao === secao)
+        .map((o) => o.preco)
+        .sort((a, b) => a - b);
+      return soma + precos.slice(gratis).reduce((s, p) => s + p, 0);
+    }, 0);
+  }
+
+  // grupos normais: os "gratis" mais baratos não entram na conta
+  const precos = escolhidas.map((o) => o.preco).sort((a, b) => a - b);
   return precos.slice(grupo.gratis).reduce((soma, preco) => soma + preco, 0);
 }
 
@@ -422,7 +471,7 @@ function atualizarTela() {
 }
 
 // ============================================================
-// 4. JANELA DE EXTRAS (molhos nos lanches, completos nas batatas)
+// 4. JANELA DE EXTRAS (molhos nos lanches, completos nas batatas, complementos no cachorro quente)
 // ============================================================
 
 const janelaExtras = document.getElementById("janela-extras");
@@ -430,18 +479,25 @@ const formExtras = document.getElementById("form-extras");
 let itemEmEscolha = null; // item cujos extras o cliente está escolhendo
 let grupoEmEscolha = null; // grupo de extras desse item
 
-// Monta o texto da regra e a lista de opções (checkboxes) do grupo
+// Monta o texto da regra e a lista de opções (checkboxes) do grupo.
+// Se as opções tiverem "secao", mostra um título quando a seção muda.
 function montarExtras(grupo) {
   document.getElementById("extras-regra").innerHTML = grupo.regra;
+  let secaoAtual = null;
   document.getElementById("lista-extras").innerHTML = grupo.opcoes
-    .map(
-      (o) => `
+    .map((o) => {
+      let titulo = "";
+      if (o.secao && o.secao !== secaoAtual) {
+        secaoAtual = o.secao;
+        titulo = `<h4 class="extras-secao">${o.secao}</h4>`;
+      }
+      return `${titulo}
       <label class="extra">
         <input type="checkbox" name="extra" value="${o.id}">
         <span>${o.nome}</span>
-        ${grupo.gratis === 0 ? `<span class="extra-preco">+${formatar(o.preco)}</span>` : ""}
-      </label>`
-    )
+        ${grupo.gratis === 0 && !grupo.gratisPorSecao && o.preco > 0 ? `<span class="extra-preco">+${formatar(o.preco)}</span>` : ""}
+      </label>`;
+    })
     .join("");
 }
 
@@ -458,14 +514,29 @@ function atualizarResumoExtras() {
 
   let texto = `Nenhum ${grupo.singular} escolhido`;
   if (qtd > 0) {
-    texto = `${qtd} ${qtd === 1 ? grupo.singular + " escolhido" : grupo.plural + " escolhidos"}`;
-    if (grupo.gratis > 0) {
-      const gratis = Math.min(qtd, grupo.gratis);
-      const pagos = qtd - gratis;
-      texto += `: ${gratis} grátis`;
-      if (pagos > 0) texto += ` + ${pagos} ${pagos === 1 ? "extra" : "extras"} (${formatar(custo)})`;
+    if (grupo.gratisPorSecao) {
+      // uma parte por seção: "Complementos: 2/5 grátis · Molhos: 3/3 grátis + 1 extra"
+      texto = Object.entries(grupo.gratisPorSecao)
+        .map(([secao, gratis]) => {
+          const n = marcados.filter(
+            (id) => grupo.opcoes.find((o) => o.id === id).secao === secao
+          ).length;
+          const extras = n - gratis;
+          return `${secao}: ${Math.min(n, gratis)}/${gratis} grátis` +
+            (extras > 0 ? ` + ${extras} ${extras === 1 ? "extra" : "extras"}` : "");
+        })
+        .join(" · ");
+      if (custo > 0) texto += ` (${formatar(custo)})`;
     } else {
-      texto += `: ${formatar(custo)}`;
+      texto = `${qtd} ${qtd === 1 ? grupo.singular + " escolhido" : grupo.plural + " escolhidos"}`;
+      if (grupo.gratis > 0) {
+        const gratis = Math.min(qtd, grupo.gratis);
+        const pagos = qtd - gratis;
+        texto += `: ${gratis} grátis`;
+        if (pagos > 0) texto += ` + ${pagos} ${pagos === 1 ? "extra" : "extras"} (${formatar(custo)})`;
+      } else if (custo > 0) {
+        texto += `: ${formatar(custo)}`;
+      }
     }
   }
   document.getElementById("extras-resumo").textContent = texto;

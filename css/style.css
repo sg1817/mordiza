@@ -209,6 +209,11 @@ form input, form select, form textarea {
 .extra-preco { margin-left: auto; font-weight: 700; }
 .extras-resumo { margin: 0.9rem 0 0; font-size: 0.9rem; opacity: 0.85; text-align: center; }
 .extras-linha { display: block; font-size: 0.8rem; font-weight: 400; opacity: 0.75; }
+.extras-secao {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+  color: var(--cor-destaque, #c0392b);
+}
 
 /* ---------- Celular ---------- */
 @media (max-width: 560px) {
