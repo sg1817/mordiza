@@ -139,7 +139,7 @@ const imagensPorCategoria = {
 //   - imagem: "arquivo.jpg" -> foto própria do item (senão usa a da categoria)
 // A ordem desta lista é a ordem que aparece no site.
 const cardapio = [
-  // ----- Menu Clássico (TROCAR os preços: "preco: 0" = ainda não definido) -----
+  // ----- Menu Clássico -----
   { id: 1, categoria: "Menu Clássico", emoji: "🍔", nome: "Hambúrguer tradicional", descricao: "Pão, disco de carne, molho especial", preco: 6.00, imagem: "tradicioinal.jpeg" },
   { id: 2, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Burguer", descricao: "Pão, disco de carne, mussarela, molho especial", preco: 8.00, imagem: "x-burger.jpeg" },
   { id: 3, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Salada", descricao: "Pão, disco de carne, mussarela, tomate, alface, cebola, molho especial", preco: 9.00, imagem: "x-salada.jpeg" },
@@ -149,7 +149,7 @@ const cardapio = [
   { id: 7, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Calabresa", descricao: "Pão, disco de carne, mussarela, calabresa, molho especial", preco: 10.00, imagem: "mordiza.jpeg" },
   { id: 8, categoria: "Menu Clássico", emoji: "🍔", nome: "X-Tudo", descricao: "Pão, disco de carne, mussarela, bacon, calabresa, salada, ovo, molho especial", preco: 14.00, imagem: "x-tudo.jpeg" },
 
-  // ----- Menu Artesanal (TROCAR os preços) -----
+  // ----- Menu Artesanal -----
   { id: 22, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Clássico", descricao: "Pão Brioche, carne artesanal 120g, cheddar, alface, tomate, cebola, molho especial", preco: 16.00, imagem: "artesnal_classico.jpeg" },
   { id: 23, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Bacon", descricao: "Pão Brioche, carne artesanal 120g, cheddar, bacon, molho especial", preco: 19.50, imagem: "artesnal_bacon.jpeg" },
   { id: 24, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Onion", descricao: "Pão Brioche, carne artesanal 120g, cheddar, cebola caramelizada, molho cheddar", preco: 21.00, imagem: "artesnal_onion.jpeg" },
@@ -159,7 +159,7 @@ const cardapio = [
   { id: 28, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Italiano", descricao: "Pão Brioche, carne artesanal 120g, cheddar, tomate, manjericão, molho de alho", preco: 22.00, imagem: "mordiza.jpeg" },
   { id: 29, categoria: "Menu Artesanal", emoji: "🍔", nome: "Mordix", descricao: "Pão Brioche, carne artesanal 120g, cheddar, ovo, bacon, calabresa, alface, tomate, cebola caramelizada, molho especial", preco: 25.00, imagem: "mordiza.jpeg" },
 
-  // ----- Menu Smash (TROCAR os preços) -----
+  // ----- Menu Smash -----
   { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "mordiza.jpeg" },
   { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "mordiza.jpeg" },
   { id: 32, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Onion", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, cebola caramelizada, molho especial da casa", preco: 21.00, imagem: "smash_onion.jpeg" },
@@ -169,37 +169,40 @@ const cardapio = [
   { id: 36, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batata grande", descricao: "Duas Coca-Cola em lata e batata grande", preco: 22.0, imagem: "mordiza.jpeg" },
   { id: 40, categoria: "Menu Combos", emoji: "🌭", nome: "2 cachorros-quentes + 2 refri lata", descricao: "Coca-Cola 2L e batata grande", preco: 20.0, imagem: "combo_cachorro.jpg" },
 
-  // ----- Batatas (a mais cara fica na frente) -----
+  // ----- Batatas -----
   { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
   { id: 35, categoria: "Batatas", emoji: "🍟", nome: "Batata pequena", descricao: "Porção pequena", preco: 8.0, imagem: "batata.jpeg" },
 
+  // ----- Pastéis -----
+  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+
+
   // ----- Açaí -----
   { id: 9, categoria: "Açaí", emoji: "🍇", nome: "Açaí 180 ml", descricao: "Açaí no copo", preco: 4.0, imagem: "acai.jpeg", posicao: "center 55%" },
-  { id: 10, categoria: "Açaí", emoji: "🍇", nome: "Açaí 300 ml", descricao: "Açaí no copo", preco: 7.0, destaque: true, imagem: "acai.jpeg", posicao: "center 55%" },
-  { id: 11, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 300 ml", descricao: "Açaí energético", preco: 8.0, imagem: "acai_energetico.jpeg" },
-  { id: 12, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 500 ml", descricao: "Açaí energético", preco: 12.0, imagem: "acai_energetico.jpeg" },
-  { id: 13, categoria: "Açaí", emoji: "🥡", nome: "Marmita de açaí", descricao: "Açaí na marmita", preco: 20.0, imagem: "marmita.jpeg" },
-
-  // ----- Vitaminas -----
-  { id: 14, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 300 ml", descricao: "Guaraná da Amazônia", preco: 7.0, imagem: "vitamina.jpeg" },
-  { id: 15, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 500 ml", descricao: "Guaraná da Amazônia", preco: 10.0, imagem: "vitamina.jpeg" },
-
-  // ----- Pastéis (indisponíveis no momento: para liberar, apague "disponivel: false") -----
-  { id: 16, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de carne", descricao: "Carne moída temperada", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
-  { id: 17, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 9.0, disponivel: false, imagem: "mordiza.jpeg" },
-  { id: 18, categoria: "Pastéis", emoji: "🥟", nome: "Pastelão de frango", descricao: "Frango desfiado com catupiry", preco: 10.0, disponivel: false, imagem: "mordiza.jpeg" },
-
-  // ----- Bebidas -----
-  { id: 19, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
-  { id: 20, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
-  { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, imagem: "guarana.jpeg" },
+  { id: 10, categoria: "Açaí", emoji: "🍇", nome: "Açaí 250 ml", descricao: "Açaí no copo", preco: 5.0, imagem: "acai.jpeg", posicao: "center 55%" },
+  { id: 11, categoria: "Açaí", emoji: "🍇", nome: "Açaí 300 ml", descricao: "Açaí no copo", preco: 7.0, destaque: true, imagem: "acai.jpeg", posicao: "center 55%" },
+  { id: 12, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 300 ml", descricao: "Açaí energético", preco: 8.0, imagem: "acai_energetico.jpeg" },
+  { id: 13, categoria: "Açaí", emoji: "🍇", nome: "Açaí energético 500 ml", descricao: "Açaí energético", preco: 12.0, imagem: "acai_energetico.jpeg" },
+  { id: 14, categoria: "Açaí", emoji: "🥡", nome: "Marmita de açaí", descricao: "Açaí na marmita", preco: 20.0, imagem: "marmita.jpeg" },
 
   // ----- Açai na Garrafa -----
   { id: 37, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 5.0, imagem: "garrafa.jpg" },
   { id: 38, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 10.0, imagem: "garrafa.jpg" },
 
-  // ---- Cachorro Quente -----
-  { id: 39, categoria: "Cachorro Quente", emoji: "🌭", nome: "Cachorro Quente Tradicional", descricao: "Pão, salsicha, molho especial", preco: 6.0, imagem: "cachorro.jpg" },
+
+  // ----- Vitaminas -----
+  { id: 15, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 300 ml", descricao: "Guaraná da Amazônia", preco: 7.0, imagem: "vitamina.jpeg" },
+  { id: 16, categoria: "Vitaminas", emoji: "🥤", nome: "Vitamina de guaraná 500 ml", descricao: "Guaraná da Amazônia", preco: 10.0, imagem: "vitamina.jpeg" },
+
+
+  // ----- Bebidas -----
+  { id: 20, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
+  { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
+  { id: 41, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná Lata", descricao: "Refrigerante", preco: 5.0, imagem: "guarana.jpg" },
+  { id: 22, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, disponivel: false, imagem: "guarana.jpeg" },
+
 ];
 
 // O carrinho é uma lista de "linhas": { chave, id, qtd, extras }.
