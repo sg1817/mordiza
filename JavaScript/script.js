@@ -167,16 +167,16 @@ const cardapio = [
   // ----- Menu Combos -----
   { id: 33, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batata pequena", descricao: "Coca-Cola em lata e batata pequena", preco: 10.0, imagem: "mordiza.jpeg" },
   { id: 36, categoria: "Menu Combos", emoji: "🍟", nome: "Refri lata + batata grande", descricao: "Duas Coca-Cola em lata e batata grande", preco: 22.0, imagem: "mordiza.jpeg" },
-  { id: 40, categoria: "Menu Combos", emoji: "🌭", nome: "2 cachorros-quentes + 2 refri lata", descricao: "Coca-Cola 2L e batata grande", preco: 20.0, imagem: "combo_cachorro.jpg" },
+
 
   // ----- Batatas -----
   { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
   { id: 35, categoria: "Batatas", emoji: "🍟", nome: "Batata pequena", descricao: "Porção pequena", preco: 8.0, imagem: "batata.jpeg" },
 
   // ----- Pastéis -----
-  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
-  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
-  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
+  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
+  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
 
 
   // ----- Açaí -----
