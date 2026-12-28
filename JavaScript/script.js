@@ -174,9 +174,9 @@ const cardapio = [
   { id: 35, categoria: "Batatas", emoji: "🍟", nome: "Batata pequena", descricao: "Porção pequena", preco: 8.0, imagem: "batata.jpeg" },
 
   // ----- Pastéis -----
-  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
-  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
-  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: false, imagem: "pastel.jpg" },
+  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
 
 
   // ----- Açaí -----
