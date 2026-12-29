@@ -155,13 +155,12 @@ const cardapio = [
   { id: 24, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Onion", descricao: "Pão Brioche, carne artesanal 120g, cheddar, cebola caramelizada, molho cheddar", preco: 21.00, imagem: "artesnal_onion.jpeg" },
   { id: 25, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Egg", descricao: "Pão Brioche, carne artesanal 120g g, cheddar, ovo, alface, tomate, cebola, molho especial", preco: 22.00, imagem: "artesanal_egg.jpeg" },
   { id: 26, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Calabresa Acebolada", descricao: "Pão Brioche, carne artesanal 120g, cheddar, calabresa acebolada, alface, tomate, cebola caramelizada, molho especial", preco: 20.00, imagem: "mordiza.jpeg" },
-  { id: 27, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Catupiry", descricao: "Pão Brioche, carne artesanal 120g, cheddar, catupiry cremoso, alface, tomate, cebola", preco: 19.50, imagem: "mordiza.jpeg" },
-  { id: 28, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Italiano", descricao: "Pão Brioche, carne artesanal 120g, cheddar, tomate, manjericão, molho de alho", preco: 22.00, imagem: "mordiza.jpeg" },
+  { id: 52, categoria: "Menu Artesanal", emoji: "🍔", nome: "Artesanal Romeu e Julieta", descricao: "Pão Brioche, carne artesanal 120g, queijo coalho, goiabada", preco: 20.00, disponivel: false,imagem: "mordiza.jpeg" },
   { id: 29, categoria: "Menu Artesanal", emoji: "🍔", nome: "Mordix", descricao: "Pão Brioche, carne artesanal 120g, cheddar, ovo, bacon, calabresa, alface, tomate, cebola caramelizada, molho especial", preco: 25.00, imagem: "mordiza.jpeg" },
 
   // ----- Menu Smash -----
-  { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "mordiza.jpeg" },
-  { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "mordiza.jpeg" },
+  { id: 30, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Cheddar", descricao: "Pão, 2 carnes smash 80g, cheddar cremoso, molho especial da casa", preco: 20.00, imagem: "smash_cheddar.jpeg" },
+  { id: 31, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Bacon", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, bacon crocante, molho especial da casa", preco: 22.00, imagem: "smash_bacon.jpeg" },
   { id: 32, categoria: "Menu Smash", emoji: "🍔", nome: "Smash Onion", descricao: "Pão, 2 carnes smash 80g, queijo cheddar, cebola caramelizada, molho especial da casa", preco: 21.00, imagem: "smash_onion.jpeg" },
 
   // ----- Menu Combos -----
@@ -173,11 +172,20 @@ const cardapio = [
   { id: 34, categoria: "Batatas", emoji: "🍟", nome: "Batata grande", descricao: "Porção grande", preco: 15.0, imagem: "batata.jpeg" },
   { id: 35, categoria: "Batatas", emoji: "🍟", nome: "Batata pequena", descricao: "Porção pequena", preco: 8.0, imagem: "batata.jpeg" },
 
-  // ----- Pastéis -----
-  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
-  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
-  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 6.0, disponivel: true, imagem: "pastel.jpg" },
+  // ----- Pastel Médio -----
+  { id: 46, categoria: "Pastel Médio", emoji: "🥟", nome: "Pastel Médio misto", descricao: "Queijo e presunto", preco: 5.0, disponivel: false, imagem: "misto.jpg" },
+  { id: 47, categoria: "Pastel Médio", emoji: "🥟", nome: "Pastel Médio de queijo", descricao: "Queijo mussarela derretido", preco: 5.0, disponivel: false, imagem: "queijo.jpg" },
+  { id: 48, categoria: "Pastel Médio", emoji: "🥟", nome: "Pastel Médio de pizza", descricao: "pizza", preco: 5.0, disponivel: false, imagem: "pizza.jpeg" },
+  { id: 50, categoria: "Pastel Médio", emoji: "🥟", nome: "Pastel Médio de frango com catupiry", descricao: "Frango desfiado com catupiry", preco: 5.0, disponivel: false, imagem: "catupiry.jpg" },
+  { id: 51, categoria: "Pastel Médio", emoji: "🥟", nome: "Pastel Médio de Romeu e Julieta", descricao: "Queijo coalho com goiabada", preco: 6.0, disponivel: false, imagem: "rj.jpeg" },
 
+  // ----- Pastlão -----
+  { id: 17, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão misto", descricao: "Queijo e presunto", preco: 8.0, disponivel: false, imagem: "misto.jpg" },
+  { id: 18, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de queijo", descricao: "Queijo mussarela derretido", preco: 8.0, disponivel: false, imagem: "queijo.jpg" },
+  { id: 19, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de presunto", descricao: "Presunto", preco: 8.0, disponivel: false, imagem: "calabresa.jpeg" },
+  { id: 42, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de calabresa", descricao: "Calabresa", preco: 8.0, disponivel: false, imagem: "calabresa.jpeg" },
+  { id: 43, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de frango com catupiry", descricao: "Frango desfiado", preco: 8.0, disponivel: false, imagem: "catupiry.jpg" },
+  { id: 53, categoria: "Pastelão", emoji: "🥟", nome: "Pastelão de Romeu e Julieta", descricao: "Queijo coalho com goiabada", preco: 9.0, disponivel: false, imagem: "rj.jpeg" },
 
   // ----- Açaí -----
   { id: 9, categoria: "Açaí", emoji: "🍇", nome: "Açaí 180 ml", descricao: "Açaí no copo", preco: 4.0, imagem: "acai.jpeg", posicao: "center 55%" },
@@ -188,8 +196,8 @@ const cardapio = [
   { id: 14, categoria: "Açaí", emoji: "🥡", nome: "Marmita de açaí", descricao: "Açaí na marmita", preco: 20.0, imagem: "marmita.jpeg" },
 
   // ----- Açai na Garrafa -----
-  { id: 37, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 5.0, imagem: "garrafa.jpg" },
-  { id: 38, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 10.0, imagem: "garrafa.jpg" },
+  { id: 37, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 300 ml", descricao: "Açaí na garrafa", preco: 7.0, imagem: "garrafa.jpg" },
+  { id: 38, categoria: "Açaí na Garrafa", emoji: "🥤", nome: "Açaí na Garrafa 500 ml", descricao: "Açaí na garrafa", preco: 13.0, imagem: "garrafa.jpg" },
 
 
   // ----- Vitaminas -----
@@ -199,9 +207,9 @@ const cardapio = [
 
   // ----- Bebidas -----
   { id: 20, categoria: "Bebidas", emoji: "🥤", nome: "Coca-Cola lata", descricao: "Lata", preco: 6.0, imagem: "coca.jpeg" },
-  { id: 21, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
+  { id: 45, categoria: "Bebidas", emoji: "🥤", nome: "Sprite", descricao: "Refrigerante", preco: 5.0, imagem: "sprite.jpeg" },
   { id: 41, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná Lata", descricao: "Refrigerante", preco: 5.0, imagem: "guarana.jpg" },
-  { id: 22, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, disponivel: false, imagem: "guarana.jpeg" },
+  { id: 44, categoria: "Bebidas", emoji: "🥤", nome: "Guaraná garrafa", descricao: "Garrafa", preco: 2.5, disponivel: false, imagem: "guarana.jpeg" },
 
 ];
 
